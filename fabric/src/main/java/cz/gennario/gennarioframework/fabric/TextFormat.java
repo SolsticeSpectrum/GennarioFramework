@@ -58,7 +58,14 @@ public final class TextFormat {
         return result;
     }
 
+    // a hex colour that has a name is sent by name, as paper does
     private static Style color(int rgb) {
+        for (ChatFormatting format : ChatFormatting.values()) {
+            // the first 16 are the colours
+            if (format.ordinal() < 16 && TextColor.fromLegacyFormat(format).getValue() == rgb) {
+                return Style.EMPTY.applyFormat(format);
+            }
+        }
         return Style.EMPTY.withColor(TextColor.fromRgb(rgb));
     }
 

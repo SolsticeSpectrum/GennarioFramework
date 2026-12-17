@@ -190,12 +190,17 @@ public class FabricPlatform implements Platform {
 
     @Override
     public void run(Runnable runnable) {
-        server.execute(runnable);
+        nextTick(runnable);
     }
 
     @Override
     public void runFor(Viewer viewer, Runnable runnable) {
-        server.execute(runnable);
+        nextTick(runnable);
+    }
+
+    // next tick even on the server thread, like the bukkit scheduler
+    private void nextTick(Runnable runnable) {
+        tasks.add(new ScheduledTask(runnable, 0, 0));
     }
 
     @Override
