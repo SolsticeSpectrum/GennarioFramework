@@ -35,15 +35,15 @@ public class FabricInteraction implements InteractionEntity {
         element.setResponse(true);
         holder.addElement(element);
 
-        ServerLevel level = Worlds.level(platform.server(), pos.world());
         Vec3 at = Worlds.vec(pos);
-        if (level != null) {
-            new ManualAttachment(holder, level, () -> at);
-            holder.tick();
-        }
-
         visibility = platform.repeat(() -> {
+            // worlds may not be loaded yet when the wheel is built
+            ServerLevel level = Worlds.level(platform.server(), pos.world());
             if (level == null) return;
+            if (holder.getAttachment() == null) {
+                new ManualAttachment(holder, level, () -> at);
+                holder.tick();
+            }
             for (ServerPlayer player : platform.server().getPlayerList().getPlayers()) {
                 boolean near = player.level() == level && player.position().distanceTo(at) <= viewDistance;
                 boolean watching = holder.getWatchingPlayers().contains(player.connection);

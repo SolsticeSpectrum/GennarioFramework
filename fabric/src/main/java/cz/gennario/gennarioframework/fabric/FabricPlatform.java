@@ -176,7 +176,7 @@ public class FabricPlatform implements Platform {
     @Override
     public String colorize(Viewer viewer, String text) {
         if (viewer != null) text = text.replace("%player%", viewer.name());
-        text = TextFormat.legacy(text);
+        text = TextFormat.colorize(text);
         if (text.startsWith("<center>")) {
             text = CenterMessage.getCenteredMessage(text.substring("<center>".length()));
         }

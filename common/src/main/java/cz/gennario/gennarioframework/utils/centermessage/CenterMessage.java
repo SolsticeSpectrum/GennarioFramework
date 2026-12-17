@@ -11,13 +11,20 @@ public final class CenterMessage {
         boolean previousCode = false;
         boolean isBold = false;
 
+        int hex = 0;
         for (char c : message.toCharArray()) {
-            if (c == '§') {
+            // the six digits of a §#rrggbb colour take no width
+            if (hex > 0) {
+                hex--;
+            } else if (c == '§') {
                 previousCode = true;
                 continue;
             } else if (previousCode == true) {
                 previousCode = false;
-                if (c == 'l' || c == 'L') {
+                if (c == '#') {
+                    hex = 6;
+                    isBold = false;
+                } else if (c == 'l' || c == 'L') {
                     isBold = true;
                     continue;
                 } else isBold = false;

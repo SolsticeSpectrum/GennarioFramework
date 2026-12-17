@@ -85,7 +85,7 @@ final class FabricItems {
     // names and lore are not italic unless asked for, like bukkit item meta
     private static Component text(Viewer viewer, String text) {
         if (viewer != null) text = text.replace("%player%", viewer.name());
-        return Component.empty().withStyle(style -> style.withItalic(false)).append(TextFormat.component(text));
+        return Component.empty().withStyle(style -> style.withItalic(false)).append(TextFormat.component(TextFormat.colorize(text)));
     }
 
     // format: name:level, bukkit enchantment names

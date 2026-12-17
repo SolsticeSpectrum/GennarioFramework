@@ -17,14 +17,15 @@ public final class TextFormat {
     private TextFormat() {
     }
 
-    // turns & codes and <#rrggbb> into § codes
-    public static String legacy(String text) {
-        String s = HEX.matcher(text).replaceAll("§#$1");
-        return s.replaceAll("&(?=[0-9a-fk-orA-FK-OR#x])", "§");
+    // same rule as paper with the framework's default minimessage format:
+    // & becomes §, and <#rrggbb> only works in a line without any § code
+    public static String colorize(String text) {
+        String s = text.replace('&', '§');
+        return s.contains("§") ? s : HEX.matcher(s).replaceAll("§#$1");
     }
 
-    public static MutableComponent component(String text) {
-        String s = legacy(text);
+    // takes colorized text, anything else stays as typed, like bukkit's legacy text
+    public static MutableComponent component(String s) {
         MutableComponent result = Component.empty();
         Style style = Style.EMPTY;
         StringBuilder part = new StringBuilder();
