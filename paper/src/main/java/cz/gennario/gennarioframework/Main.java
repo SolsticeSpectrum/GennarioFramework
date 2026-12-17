@@ -1,6 +1,7 @@
 package cz.gennario.gennarioframework;
 
 import cz.gennario.gennarioframework.commands.CommandExamples;
+import cz.gennario.gennarioframework.mysql.SQLAutoSaveTask;
 import cz.gennario.gennarioframework.utilcommands.DMFormatCommand;
 import cz.gennario.gennarioframework.utilcommands.LocationCommand;
 import cz.gennario.gennarioframework.utils.*;
@@ -30,6 +31,8 @@ public final class Main extends JavaPlugin {
     @Override
     public void onEnable() {
         instance = this;
+        SQLAutoSaveTask.setScheduler((task, period) ->
+                FoliaScheduler.runAsyncTimer(this, task, period / 50, period / 50));
         pluginUpdater = new PluginUpdater(0, this, PluginUpdater.Checker.POLYMART);
 
         Config config = new Config(this, "", "config", getResource("config.yml"));

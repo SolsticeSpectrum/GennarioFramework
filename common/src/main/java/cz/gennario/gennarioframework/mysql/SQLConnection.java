@@ -1,7 +1,5 @@
 package cz.gennario.gennarioframework.mysql;
 
-import cz.gennario.gennarioframework.Main;
-import org.bukkit.Bukkit;
 
 import java.sql.*;
 import java.util.logging.Level;
@@ -14,7 +12,7 @@ public class SQLConnection {
         SQLITE
     }
 
-    private static final Logger LOGGER = Main.getInstance().getLogger();
+    private static final Logger LOGGER = Logger.getLogger("GennarioFramework");
     private static final int CONNECTION_TIMEOUT = 2;
     private static final int MAX_RECONNECT_ATTEMPTS = 3;
 

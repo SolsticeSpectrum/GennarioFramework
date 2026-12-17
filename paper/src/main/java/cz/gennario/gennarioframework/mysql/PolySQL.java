@@ -2,16 +2,13 @@ package cz.gennario.gennarioframework.mysql;
 
 import dev.dejvokep.boostedyaml.block.implementation.Section;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.util.HashMap;
-import java.util.Map;
 
 @Data
-public class PolySQL {
-
-    private SQLConnection sqlConnection;
-    private Map<String, SQLTable> tables;
+@EqualsAndHashCode(callSuper = true)
+public class PolySQL extends SQLDatabase {
 
     public PolySQL(JavaPlugin instance, Section connectionSection) {
         SQLConnection.DatabaseType databaseType = SQLConnection.DatabaseType.valueOf(connectionSection.getString("type"));
@@ -29,14 +26,12 @@ public class PolySQL {
                         mysql.getBoolean("autoReconnect", true),
                         mysql.getBoolean("useSSL", false)
                 );
-                tables = new HashMap<>();
             }
             case SQLITE -> {
                 Section sqlite = connectionSection.getSection("sqlite");
                 sqlConnection = new SQLConnection(
                         instance.getDataFolder()+"/"+sqlite.getString("database")
                 );
-                tables = new HashMap<>();
             }
         }
     }
@@ -53,13 +48,11 @@ public class PolySQL {
                         connectionSection.getBoolean("autoReconnect", true),
                         connectionSection.getBoolean("useSSL", false)
                 );
-                tables = new HashMap<>();
             }
             case SQLITE -> {
                 sqlConnection = new SQLConnection(
                         instance.getDataFolder()+"/"+connectionSection.getString("database")
                 );
-                tables = new HashMap<>();
             }
         }
     }
@@ -74,17 +67,12 @@ public class PolySQL {
                 autoReconnect,
                 useSSL
         );
-        tables = new HashMap<>();
     }
 
+    @Override
     public PolySQL appendTable(SQLTable table) {
-        table.setPolySQL(this);
-        tables.put(table.getName(), table);
+        super.appendTable(table);
         return this;
-    }
-
-    public SQLTable getTable(String name) {
-        return tables.get(name);
     }
 
 }

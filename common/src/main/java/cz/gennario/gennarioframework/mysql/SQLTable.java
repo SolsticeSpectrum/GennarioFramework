@@ -1,7 +1,7 @@
 package cz.gennario.gennarioframework.mysql;
 
 import lombok.Data;
-import org.bukkit.Bukkit;
+import java.util.logging.Logger;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -10,7 +10,9 @@ import java.util.*;
 @Data
 public class SQLTable {
 
-    private PolySQL polySQL;
+    private static final Logger LOGGER = Logger.getLogger("GennarioFramework");
+
+    private SQLDatabase polySQL;
 
     private String name;
     private TableColumn[] columns;
@@ -28,7 +30,7 @@ public class SQLTable {
      */
     public void createIfNotExist() throws SQLException {
         if (polySQL == null) {
-            Bukkit.getLogger().warning("Table " + name + " is not attached to any PolySQL instance! Please user polySQL.appendTable(table) method before any table SQL commands in your code!");
+            LOGGER.warning("Table " + name + " is not attached to any PolySQL instance! Please user polySQL.appendTable(table) method before any table SQL commands in your code!");
             return;
         }
         String cmd = "CREATE TABLE IF NOT EXISTS " + name + " (";
@@ -68,7 +70,7 @@ public class SQLTable {
         try {
             polySQL.getSqlConnection().executeUpdate("TRUNCATE TABLE " + name);
         } catch (SQLException e) {
-            Bukkit.getLogger().warning("Error while truncating table " + name + ": " + e.getMessage());
+            LOGGER.warning("Error while truncating table " + name + ": " + e.getMessage());
         }
     }
 
@@ -79,7 +81,7 @@ public class SQLTable {
         try {
             polySQL.getSqlConnection().executeUpdate("DROP TABLE " + name);
         } catch (SQLException e) {
-            Bukkit.getLogger().warning("Error while dropping table " + name + ": " + e.getMessage());
+            LOGGER.warning("Error while dropping table " + name + ": " + e.getMessage());
         }
     }
 
@@ -92,7 +94,7 @@ public class SQLTable {
      */
     public void insert(Object... values) throws SQLException {
         if (polySQL == null) {
-            Bukkit.getLogger().warning("Table " + name + " is not attached to any PolySQL instance! Please use polySQL.appendTable(table) method before any table SQL commands in your code!");
+            LOGGER.warning("Table " + name + " is not attached to any PolySQL instance! Please use polySQL.appendTable(table) method before any table SQL commands in your code!");
             return;
         }
 
@@ -141,7 +143,7 @@ public class SQLTable {
         try {
             polySQL.getSqlConnection().executeUpdate(cmd);
         } catch (SQLException e) {
-            Bukkit.getLogger().warning("Error while deleting data in table " + name + ": " + e.getMessage());
+            LOGGER.warning("Error while deleting data in table " + name + ": " + e.getMessage());
         }
     }
 
@@ -154,7 +156,7 @@ public class SQLTable {
             ResultSet resultSet = polySQL.getSqlConnection().executeQuery(cmd);
             return resultSet.next();
         } catch (SQLException e) {
-            Bukkit.getLogger().warning("Error while checking if row exists in table " + name + ": " + e.getMessage());
+            LOGGER.warning("Error while checking if row exists in table " + name + ": " + e.getMessage());
         }
         return false;
     }
@@ -179,7 +181,7 @@ public class SQLTable {
         try {
             polySQL.getSqlConnection().executeUpdate(cmd);
         } catch (SQLException e) {
-            Bukkit.getLogger().warning("Error while setting data in table " + name + ": " + e.getMessage());
+            LOGGER.warning("Error while setting data in table " + name + ": " + e.getMessage());
         }
     }
 
@@ -251,7 +253,7 @@ public class SQLTable {
             }
             return rows;
         } catch (SQLException e) {
-            Bukkit.getLogger().warning("Error while selecting data in table " + name + ": " + e.getMessage());
+            LOGGER.warning("Error while selecting data in table " + name + ": " + e.getMessage());
         }
         return rows;
     }
@@ -297,7 +299,7 @@ public class SQLTable {
             }
             return rows;
         } catch (SQLException e) {
-            Bukkit.getLogger().warning("Error while selecting top data in table " + name + ": " + e.getMessage());
+            LOGGER.warning("Error while selecting top data in table " + name + ": " + e.getMessage());
         }
         return new ArrayList<>();
     }
@@ -343,7 +345,7 @@ public class SQLTable {
             resultSet.next();
             return resultSet.getInt(1);
         } catch (SQLException e) {
-            Bukkit.getLogger().warning("Error while counting rows in table " + name + ": " + e.getMessage());
+            LOGGER.warning("Error while counting rows in table " + name + ": " + e.getMessage());
         }
         return 0;
     }
