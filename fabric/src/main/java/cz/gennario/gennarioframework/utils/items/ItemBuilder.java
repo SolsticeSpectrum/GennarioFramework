@@ -77,7 +77,8 @@ public class ItemBuilder {
     }
 
     public ItemBuilder setSkull(String value) {
-        return setSkullOwner(value);
+        // player names end at 16 characters, anything longer is a texture
+        return value.length() > 16 ? setSkullBase64(value) : setSkullOwner(value);
     }
 
     private void copyProfile(ItemStack head) {
