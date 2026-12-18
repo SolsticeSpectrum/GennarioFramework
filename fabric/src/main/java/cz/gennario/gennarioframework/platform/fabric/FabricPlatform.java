@@ -2,6 +2,8 @@ package cz.gennario.gennarioframework.platform.fabric;
 
 import cz.gennario.gennarioframework.platform.*;
 import cz.gennario.gennarioframework.utils.Utils;
+import cz.gennario.gennarioframework.utils.items.Items;
+import cz.gennario.gennarioframework.utils.replacement.ReplacementPackage;
 import dev.dejvokep.boostedyaml.block.implementation.Section;
 import net.fabricmc.loader.api.ModContainer;
 import net.minecraft.SharedConstants;
@@ -119,7 +121,9 @@ public class FabricPlatform implements Platform {
 
     @Override
     public Item item(Section section, Viewer viewer, UnaryOperator<String> replacer) {
-        return new FabricItem(FabricItems.create(server, section, viewer, replacer));
+        ReplacementPackage replacements = new ReplacementPackage().append((player, text) -> replacer.apply(text));
+        ServerPlayer player = viewer == null ? null : server.getPlayerList().getPlayer(viewer.id());
+        return new FabricItem(new Items().setItem(section, player, replacements));
     }
 
     @Override

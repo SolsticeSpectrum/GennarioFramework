@@ -6,3 +6,5 @@ Copied into the Fabric side so both behave the same. Candidates for a fix in bot
 - `LanguageAPI.exist` compares file names to the literal `"name"` instead of the argument.
 - `Config` constructors assign `resource` to itself, the ones without a resource argument always have `null`.
 - Placeholder segments are split on `_`, so a value that contains `_` (a ticket called `example_timed`) can never match.
+- `Items.updateItemMeta` makes an item unbreakable when the section has `durability`, the value is never applied.
+- `Items.setItem` checks `replacements != null` for the amount and then uses it unchecked for the material.

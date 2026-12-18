@@ -1,17 +1,15 @@
 package cz.gennario.gennarioframework.utils.items;
 
 import com.cryptomorin.xseries.XMaterial;
+import cz.gennario.gennarioframework.utils.HeadTextures;
 import org.bukkit.Bukkit;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.SkullMeta;
 import org.bukkit.profile.PlayerProfile;
 import org.bukkit.profile.PlayerTextures;
-import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
 import java.net.URL;
 import java.util.Base64;
 import java.util.UUID;
@@ -101,52 +99,7 @@ public class HeadItem {
     }
 
     public static String getPlayerHeadTexture(String username) {
-        if (getPlayerId(username).equals("none")) return "none";
-        String url = "https://api.minetools.eu/profile/" + getPlayerId(username);
-        try {
-            JSONParser jsonParser = new JSONParser();
-            String userData = readUrl(url);
-            Object parsedData = jsonParser.parse(userData);
-
-            JSONObject jsonData = (JSONObject) parsedData;
-            JSONObject decoded = (JSONObject) jsonData.get("raw");
-            JSONArray textures = (JSONArray) decoded.get("properties");
-            JSONObject data = (JSONObject) textures.get(0);
-
-            return data.get("value").toString();
-        } catch (Exception ex) {
-            return "none";
-        }
+        return HeadTextures.ofPlayer(username);
     }
 
-    private static String readUrl(String urlString) throws Exception {
-        BufferedReader reader = null;
-        try {
-            URL url = new URL(urlString);
-            reader = new BufferedReader(new InputStreamReader(url.openStream()));
-            StringBuilder buffer = new StringBuilder();
-            int read;
-            char[] chars = new char[1024];
-            while ((read = reader.read(chars)) != -1) buffer.append(chars, 0, read);
-            return buffer.toString();
-        } finally {
-            if (reader != null) reader.close();
-        }
-    }
-
-    private static String getPlayerId(String playerName) {
-        try {
-            String url = "https://api.minetools.eu/uuid/" + playerName;
-            JSONParser jsonParser = new JSONParser();
-            String userData = readUrl(url);
-            Object parsedData = jsonParser.parse(userData);
-
-            JSONObject jsonData = (JSONObject) parsedData;
-
-            if (jsonData.get("id") != null) return jsonData.get("id").toString();
-            return "";
-        } catch (Exception ex) {
-            return "none";
-        }
-    }
 }
