@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "cz.gennario.gennarioframework.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "PacketClickMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

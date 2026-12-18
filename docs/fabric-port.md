@@ -28,7 +28,8 @@ Same package names on both sides. Platform adapters live in `platform/paper` and
 | utils/commands (CommandAPI) | todo |
 | replacement, language, config, messages, placeholder | done |
 | items (ItemBuilder, Items, HeadItem, serializer, config) | done |
-| entities and packet (Polymer virtual entities) | todo |
+| utils/packet (vanilla packets, clicks through a mixin) | done |
+| entities | todo |
 | gui (chest menus) | todo |
 | scheduler, cooldown, debug, conditions, actions | done |
 | math, location, cuboid, bezier, particles | done |
@@ -45,3 +46,4 @@ Hooks into Paper only plugins (ItemsAdder, Oraxen, Nexo, ProtocolLib and PacketE
 
 - `ItemSerializer` strings are not portable: Paper writes Bukkit's serialization, Fabric writes NBT.
 - `ItemFlag` and `DyeColor` are Fabric types with Bukkit's names, enchantments are registry holders.
+- Armor stand poses take `Rotations` in degrees, Bukkit's `EulerAngle` is in radians.
