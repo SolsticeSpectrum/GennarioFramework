@@ -25,7 +25,7 @@ Same package names on both sides. Platform adapters live in `platform/paper` and
 | layout: platform/fabric | done |
 | platform free classes to common (discord, placeholder parsing, table, strings) | done |
 | commands (GennarioCommand, arguments, dispatcher, Brigadier) | done |
-| utils/commands (CommandAPI) | todo |
+| utils/commands (CommandAPI), webhook config builders | done |
 | replacement, language, config, messages, placeholder | done |
 | items (ItemBuilder, Items, HeadItem, serializer, config) | done |
 | utils/packet (vanilla packets, clicks through a mixin) | done |
