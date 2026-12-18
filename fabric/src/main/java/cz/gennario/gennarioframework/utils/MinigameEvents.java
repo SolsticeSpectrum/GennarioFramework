@@ -47,8 +47,8 @@ public class MinigameEvents {
         ServerMessageEvents.ALLOW_CHAT_MESSAGE.register((message, sender, params) -> !blocked(sender, EventType.BLOCK_CHAT));
     }
 
-    private final MinigameAdapter minigameAdapter;
-    private final List<EventType> blockedEvents;
+    private MinigameAdapter minigameAdapter;
+    private List<EventType> blockedEvents;
 
     public MinigameEvents(MinigameAdapter minigameAdapter, EventType... blockedEvents) {
         this.minigameAdapter = minigameAdapter;

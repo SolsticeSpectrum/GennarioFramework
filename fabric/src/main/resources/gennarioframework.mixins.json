@@ -9,7 +9,10 @@
     "MinigameBlockPlaceMixin",
     "MinigamePlayerMixin",
     "MinigamePickupMixin",
-    "MinigameCommandMixin"
+    "MinigameCommandMixin",
+    "DisplayAccessor",
+    "BlockDisplayAccessor",
+    "ScreenSetupMixin"
   ],
   "injectors": {
     "defaultRequire": 1

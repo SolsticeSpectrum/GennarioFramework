@@ -4,6 +4,7 @@ import cz.gennario.gennarioframework.platform.fabric.ModPlugin;
 import cz.gennario.gennarioframework.utils.config.Config;
 import dev.dejvokep.boostedyaml.YamlDocument;
 import dev.dejvokep.boostedyaml.block.implementation.Section;
+import lombok.Data;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
@@ -17,6 +18,7 @@ import java.util.UUID;
 /**
  * Saves a player's inventory to a file while they are in a minigame.
  */
+@Data
 public class InventoryBackupUtil {
     private static final Map<UUID, ItemStack[]> inventoryCache = new HashMap<>();
     private final Config configFile;

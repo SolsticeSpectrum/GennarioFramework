@@ -1,5 +1,6 @@
 package cz.gennario.gennarioframework.utils;
 
+import cz.gennario.gennarioframework.platform.fabric.ModPlugin;
 import cz.gennario.gennarioframework.Main;
 import cz.gennario.gennarioframework.platform.fabric.Placeholders;
 import net.minecraft.SharedConstants;
@@ -10,7 +11,7 @@ import java.util.List;
 
 public final class Utils {
 
-    private Utils() {
+    public Utils() {
     }
 
     public static String colorize(String string) {
@@ -35,6 +36,11 @@ public final class Utils {
         List<String> list = new ArrayList<>();
         for (String string : strings) list.add(colorize(player, string));
         return list;
+    }
+
+    public String parsePlaceholderAPI(String string, ServerPlayer player) {
+        boolean online = player != null && ModPlugin.getServer().getPlayerList().getPlayer(player.getUUID()) != null;
+        return Placeholders.apply(online ? player : null, string);
     }
 
     public static String getMinecraftVersion() {
