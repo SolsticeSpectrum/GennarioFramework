@@ -8,3 +8,4 @@ Copied into the Fabric side so both behave the same. Candidates for a fix in bot
 - Placeholder segments are split on `_`, so a value that contains `_` (a ticket called `example_timed`) can never match.
 - `Items.updateItemMeta` makes an item unbreakable when the section has `durability`, the value is never applied.
 - `Items.setItem` checks `replacements != null` for the amount and then uses it unchecked for the material.
+- `ActionUtils.runAction` builds a test replacement package (`%ahoj%`, `%player_ip%`) on every call and throws the result away. Left out on Fabric, it has no effect.

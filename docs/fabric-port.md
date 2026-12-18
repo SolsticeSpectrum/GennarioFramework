@@ -30,7 +30,7 @@ Same package names on both sides. Platform adapters live in `platform/paper` and
 | items (ItemBuilder, Items, HeadItem, serializer, config) | done |
 | entities and packet (Polymer virtual entities) | todo |
 | gui (chest menus) | todo |
-| scheduler, cooldown, debug, conditions, actions | todo |
+| scheduler, cooldown, debug, conditions, actions | done |
 | math, location, cuboid, bezier, particles | todo |
 | world manager | todo |
 | minigame adapter, inventory backup, pinger, updater, email | todo |
