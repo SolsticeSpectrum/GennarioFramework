@@ -1,4 +1,4 @@
-package cz.gennario.gennarioframework.fabric;
+package cz.gennario.gennarioframework.platform.fabric;
 
 import cz.gennario.gennarioframework.platform.InteractionEntity;
 import cz.gennario.gennarioframework.platform.Pos;

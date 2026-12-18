@@ -1,4 +1,4 @@
-package cz.gennario.gennarioframework.fabric;
+package cz.gennario.gennarioframework.platform.fabric;
 
 import com.google.common.collect.ImmutableMultimap;
 import com.mojang.authlib.GameProfile;

@@ -12,7 +12,7 @@ public class SQLTable {
 
     private static final Logger LOGGER = Logger.getLogger("GennarioFramework");
 
-    private SQLDatabase polySQL;
+    private PolySQL polySQL; // each platform brings its own
 
     private String name;
     private TableColumn[] columns;

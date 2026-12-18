@@ -1,4 +1,4 @@
-package cz.gennario.gennarioframework.fabric;
+package cz.gennario.gennarioframework.platform.fabric;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;

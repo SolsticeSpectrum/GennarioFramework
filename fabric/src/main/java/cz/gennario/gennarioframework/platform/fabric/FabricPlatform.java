@@ -1,4 +1,4 @@
-package cz.gennario.gennarioframework.fabric;
+package cz.gennario.gennarioframework.platform.fabric;
 
 import cz.gennario.gennarioframework.platform.*;
 import cz.gennario.gennarioframework.utils.centermessage.CenterMessage;

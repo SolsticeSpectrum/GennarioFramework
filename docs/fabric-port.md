@@ -1,0 +1,42 @@
+# Fabric port
+
+## Layout
+
+Same package names on both sides. Platform adapters live in `platform/paper` and `platform/fabric`.
+
+    common/  compiled into both, no Bukkit or Minecraft types
+    paper/   Maven build, public API unchanged
+    fabric/  Gradle (Loom) build
+
+`common` is compiled as source into each side, so it may refer to a class that both sides provide under the same name (`PolySQL` is one). That shares logic without moving or changing any Paper signature.
+
+## Rules
+
+- No Paper signature is removed or changed. Check by comparing `javap -protected` output of the upstream jar and the new one.
+- A Fabric class has the same name and package as its Paper one, with Minecraft types (`ServerPlayer`, `Vec3`, `ItemStack`).
+- Behaviour is compared against the Paper side, not rewritten from memory. Bugs found on the way are copied and listed in `docs/upstream-bugs.md`.
+
+## Modules
+
+| Module | State |
+|---|---|
+| mysql | done |
+| platform adapters used by common callers | done |
+| layout: platform/fabric | todo |
+| platform free classes to common (discord, placeholder parsing, table, strings) | todo |
+| commands (GennarioCommand, arguments, dispatcher, Brigadier) | todo |
+| utils/commands (CommandAPI) | todo |
+| replacement, language, config, messages, placeholder | todo |
+| items (ItemBuilder, Items, HeadItem, serializer, config) | todo |
+| entities and packet (Polymer virtual entities) | todo |
+| gui (chest menus) | todo |
+| scheduler, cooldown, debug, conditions, actions | todo |
+| math, location, cuboid, bezier, particles | todo |
+| world manager | todo |
+| minigame adapter, inventory backup, pinger, updater, email | todo |
+| utilcommands, test tools | todo |
+| parity harness | todo |
+
+## Not portable
+
+Hooks into Paper only plugins (ItemsAdder, Oraxen, Nexo, ProtocolLib and PacketEvents backends) have no Fabric counterpart.

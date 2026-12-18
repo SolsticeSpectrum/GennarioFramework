@@ -1,4 +1,4 @@
-package cz.gennario.gennarioframework.fabric;
+package cz.gennario.gennarioframework.platform.fabric;
 
 import com.mojang.datafixers.util.Pair;
 import cz.gennario.gennarioframework.platform.ArmorStandEntity;

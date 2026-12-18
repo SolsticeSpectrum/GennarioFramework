@@ -69,6 +69,10 @@ public class PolySQL extends SQLDatabase {
         );
     }
 
+    public PolySQL(SQLConnection sqlConnection) {
+        super(sqlConnection);
+    }
+
     @Override
     public PolySQL appendTable(SQLTable table) {
         super.appendTable(table);
