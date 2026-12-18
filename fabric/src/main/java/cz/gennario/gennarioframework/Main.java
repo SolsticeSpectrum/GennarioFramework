@@ -7,6 +7,7 @@ import cz.gennario.gennarioframework.platform.fabric.Scheduler;
 import cz.gennario.gennarioframework.utils.ColorFormat;
 import cz.gennario.gennarioframework.utils.PluginUpdater;
 import cz.gennario.gennarioframework.utils.config.Config;
+import cz.gennario.gennarioframework.utils.cooldown.CooldownUtil;
 import net.fabricmc.api.ModInitializer;
 
 import java.io.IOException;
@@ -16,6 +17,8 @@ public final class Main extends ModPlugin implements ModInitializer {
     private static Main instance;
 
     private Config configFile;
+    // never assigned, as on paper
+    private CooldownUtil cooldown;
     private PluginUpdater pluginUpdater;
     private ColorFormat colorFormat = ColorFormat.MINIMESSAGE;
 
@@ -49,6 +52,10 @@ public final class Main extends ModPlugin implements ModInitializer {
 
     public Config getConfigFile() {
         return configFile;
+    }
+
+    public CooldownUtil getCooldown() {
+        return cooldown;
     }
 
     public PluginUpdater getPluginUpdater() {
