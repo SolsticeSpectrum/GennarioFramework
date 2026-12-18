@@ -3,7 +3,13 @@
   "package": "cz.gennario.gennarioframework.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "PacketClickMixin"
+    "PacketClickMixin",
+    "ChunkMapMixin",
+    "TrackedEntityMixin",
+    "MinigameBlockPlaceMixin",
+    "MinigamePlayerMixin",
+    "MinigamePickupMixin",
+    "MinigameCommandMixin"
   ],
   "injectors": {
     "defaultRequire": 1

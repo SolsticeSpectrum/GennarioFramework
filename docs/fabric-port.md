@@ -34,7 +34,7 @@ Same package names on both sides. Platform adapters live in `platform/paper` and
 | scheduler, cooldown, debug, conditions, actions | done |
 | math, location, cuboid, bezier, particles | done |
 | world manager | todo |
-| minigame adapter, inventory backup, pinger, updater, email | todo |
+| minigame adapter, inventory backup, pinger, updater, email | done |
 | utilcommands, test tools | todo |
 | parity harness | todo |
 
