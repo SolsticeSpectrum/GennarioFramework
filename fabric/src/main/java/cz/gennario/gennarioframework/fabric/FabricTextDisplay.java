@@ -25,6 +25,7 @@ public class FabricTextDisplay extends FabricEntity<TextDisplayElement> implemen
         TextDisplayElement element = new TextDisplayElement(TextFormat.component(text));
         element.setScale(new Vector3f(scale));
         element.setDefaultBackground(defaultBackground);
+        element.setBackground(0); // what the paper side sends
         element.setBillboardMode(Display.BillboardConstraints.FIXED);
         return element;
     }
