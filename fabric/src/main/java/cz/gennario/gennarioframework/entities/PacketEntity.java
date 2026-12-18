@@ -48,11 +48,6 @@ public abstract class PacketEntity {
 
     public abstract void spawn(ServerPlayer player);
     public abstract void destroy(ServerPlayer player);
-    // a respawn replaces the ServerPlayer object, the ticker spawns for the new one
-    public void replacePlayer(ServerPlayer old, ServerPlayer player) {
-        if (spawnedPlayers.contains(old)) destroy(old);
-    }
-
     public void destroyAll() {
         for (ServerPlayer player : new ArrayList<>(spawnedPlayers)) {
             destroy(player);

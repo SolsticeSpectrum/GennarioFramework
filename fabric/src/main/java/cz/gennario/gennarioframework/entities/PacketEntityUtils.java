@@ -1,6 +1,5 @@
 package cz.gennario.gennarioframework.entities;
 
-import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import cz.gennario.gennarioframework.entities.types.EntityArmorstand;
 import cz.gennario.gennarioframework.entities.types.EntityInteraction;
 import cz.gennario.gennarioframework.entities.types.EntityItemDisplay;
@@ -31,11 +30,6 @@ public final class PacketEntityUtils {
         this.plugin = plugin;
         entities = new ConcurrentHashMap<>();
 
-        ServerPlayerEvents.AFTER_RESPAWN.register((old, player, alive) -> {
-            synchronized (entities) {
-                entities.values().forEach(entity -> entity.replacePlayer(old, player));
-            }
-        });
         startTicker();
     }
 

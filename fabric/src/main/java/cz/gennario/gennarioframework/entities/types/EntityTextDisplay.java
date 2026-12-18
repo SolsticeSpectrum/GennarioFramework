@@ -86,14 +86,6 @@ public class EntityTextDisplay extends PacketEntity {
     }
 
     @Override
-    public void replacePlayer(ServerPlayer old, ServerPlayer player) {
-        super.replacePlayer(old, player);
-        packetTextDisplays.remove(old);
-        playerOutlineInstances.remove(old);
-        hiddenPlayers.replaceAll(hidden -> hidden == old ? player : hidden);
-    }
-
-    @Override
     public void spawn(ServerPlayer player) {
         if(getPacketVisiblityCondition() != null) {
             if (!getPacketVisiblityCondition().canSee(player)) {
