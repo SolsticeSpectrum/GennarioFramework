@@ -10,11 +10,15 @@ base { archivesName = 'gennarioframework-fabric' }
 repositories {
     maven { url = 'https://maven.nucleoid.xyz' }
     maven { url = 'https://maven.fabricmc.net' }
+    maven { url = 'https://maven.enginehub.org/repo/' }
     mavenCentral()
 }
 
 // platform independent code shared with the paper jar
 sourceSets.main.java.srcDir '../common/src/main/java'
+
+// not mods and with dependencies of their own, so the whole tree is nested
+configurations { bundled }
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
@@ -38,8 +42,18 @@ dependencies {
     include 'com.mysql:mysql-connector-j:9.4.0'
     runtimeOnly 'com.mysql:mysql-connector-j:9.4.0'
 
+    // runtime worlds for the world manager, worldedit is optional like fawe on paper
+    implementation include("xyz.nucleoid:fantasy:${project.fantasy_version}")
+    compileOnly "com.sk89q.worldedit:worldedit-fabric-mc26.3:${project.worldedit_version}"
+    bundled('org.simplejavamail:simple-java-mail:8.11.2') { exclude group: 'org.slf4j' }
+
     compileOnly 'org.projectlombok:lombok:1.18.42'
     annotationProcessor 'org.projectlombok:lombok:1.18.42'
+}
+
+configurations.implementation.extendsFrom(configurations.bundled)
+configurations.bundled.resolvedConfiguration.resolvedArtifacts.each {
+    dependencies.include(it.moduleVersion.id.toString())
 }
 
 tasks.withType(JavaCompile).configureEach { it.options.release = 25; it.options.encoding = 'UTF-8' }
@@ -68,4 +82,19 @@ publishing {
             }
         }
     }
+}
+
+// parity probe, see parity/run.py
+sourceSets {
+    probe {
+        java.srcDirs = ['../parity/shared', '../parity/fabric/java']
+        resources.srcDirs = ['../parity/fabric/resources']
+        compileClasspath += main.output + main.compileClasspath
+    }
+}
+
+tasks.register('probeJar', Jar) {
+    from sourceSets.probe.output
+    archiveFileName = 'probe.jar'
+    destinationDirectory = layout.buildDirectory.dir('probe')
 }

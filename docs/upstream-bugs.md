@@ -17,4 +17,5 @@ Copied into the Fabric side so both behave the same. Candidates for a fix in bot
 - A GUI with `preventClose` reopens itself on every `update`, because the update reopens the inventory and that fires the close event.
 - `GennarioGUI` with `allowUpdateTitle` or the sync open method sets the title to `Component.toString()`. Fabric shows the title itself.
 - `MinigameEvents` clears command tab completions from the deprecated chat tab event, which never sees a command, so it does nothing. Fabric leaves it out.
+- `WorldExample` says a null generator makes a void world, it makes normal terrain.
 - `Main.getCooldown()` is always null, the field is never assigned.

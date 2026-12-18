@@ -33,7 +33,9 @@ public final class Worlds {
         if (level.dimension() == Level.OVERWORLD) return "world";
         if (level.dimension() == Level.NETHER) return "world_nether";
         if (level.dimension() == Level.END) return "world_the_end";
-        return level.dimension().identifier().toString();
+        Identifier id = level.dimension().identifier();
+        // worlds made by the world manager keep their bare bukkit name
+        return id.getNamespace().equals(Identifier.DEFAULT_NAMESPACE) ? id.getPath() : id.toString();
     }
 
     public static Pos pos(Entity entity, Vec3 at) {

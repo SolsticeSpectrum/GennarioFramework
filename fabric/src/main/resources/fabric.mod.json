@@ -18,6 +18,9 @@
     "polymer-virtual-entity": "*",
     "placeholder-api": "*"
   },
+  "suggests": {
+    "worldedit": "*"
+  },
   "custom": {
     "modmenu": {
       "badges": ["library"]

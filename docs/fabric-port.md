@@ -33,9 +33,9 @@ Same package names on both sides. Platform adapters live in `platform/paper` and
 | gui (vanilla container menus) | done |
 | scheduler, cooldown, debug, conditions, actions | done |
 | math, location, cuboid, bezier, particles | done |
-| world manager | todo |
-| minigame adapter, inventory backup, pinger, updater, email | done |
-| utilcommands, test tools | todo |
+| world manager (Fantasy, WorldEdit optional), email, pinger | done |
+| minigame adapter, inventory backup, updater | done |
+| utilcommands, test tools | done |
 | parity harness | todo |
 
 ## Not portable
