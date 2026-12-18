@@ -87,8 +87,7 @@ public abstract class PacketDisplay extends PacketEntity {
     }
 
     public void moveHere(ServerPlayer player) {
-        moveLocation(player, new Pos(Worlds.name(player.level()), player.getX(), player.getY(), player.getZ(),
-                player.getYRot(), player.getXRot()));
+        moveLocation(player, Worlds.pos(player, player.position()));
     }
 
     public void moveLocation(ServerPlayer player, Pos location) {

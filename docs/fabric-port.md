@@ -29,7 +29,7 @@ Same package names on both sides. Platform adapters live in `platform/paper` and
 | replacement, language, config, messages, placeholder | done |
 | items (ItemBuilder, Items, HeadItem, serializer, config) | done |
 | utils/packet (vanilla packets, clicks through a mixin) | done |
-| entities | todo |
+| entities | done |
 | gui (chest menus) | todo |
 | scheduler, cooldown, debug, conditions, actions | done |
 | math, location, cuboid, bezier, particles | done |
