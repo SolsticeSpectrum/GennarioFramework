@@ -7,6 +7,10 @@ import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 // the part of Utils.colorize that runs after placeholders, shared by both platforms
 public final class TextFormats {
 
+    // paper's legacySection() keeps hex as §x§r§r§g§g§b§b, plain adventure rounds it to the 16 colours
+    private static final LegacyComponentSerializer SECTION = LegacyComponentSerializer.builder()
+            .hexColors().useUnusualXRepeatedCharacterHexFormat().build();
+
     private TextFormats() {
     }
 
@@ -18,8 +22,7 @@ public final class TextFormats {
                     case GENNARIO_FORMAT -> s = ColorAPI.formatHexColor(s);
                     case LEGACY -> s = s.replace("&", "§");
                     // minimessage refuses § codes, such text stays as it is
-                    case MINIMESSAGE -> s = LegacyComponentSerializer.legacySection()
-                            .serialize(MiniMessage.miniMessage().deserialize(s));
+                    case MINIMESSAGE -> s = SECTION.serialize(MiniMessage.miniMessage().deserialize(s));
                 }
             }
         } catch (Exception ignored) {

@@ -14,6 +14,10 @@ public final class TextFormat {
 
     private static final Pattern HEX = Pattern.compile("[{<]#([A-Fa-f0-9]{6})[}>]");
 
+    // the flags bukkit item meta writes out wherever a colour or reset starts
+    private static final Style PLAIN = Style.EMPTY.withBold(false).withItalic(false).withUnderlined(false)
+            .withStrikethrough(false).withObfuscated(false);
+
     private TextFormat() {
     }
 
@@ -26,6 +30,15 @@ public final class TextFormat {
 
     // takes colorized text, anything else stays as typed, like bukkit's legacy text
     public static MutableComponent component(String s) {
+        return component(s, Style.EMPTY);
+    }
+
+    // shaped like bukkit item meta: text before the first code keeps the client's default, italic in lore and names
+    public static MutableComponent itemComponent(String s) {
+        return component(s, PLAIN);
+    }
+
+    private static MutableComponent component(String s, Style base) {
         MutableComponent result = Component.empty();
         Style style = Style.EMPTY;
         StringBuilder part = new StringBuilder();
@@ -38,18 +51,18 @@ public final class TextFormat {
             append(result, part, style);
             char code = Character.toLowerCase(s.charAt(++i));
             if (code == '#' && i + 6 < s.length()) {
-                style = color(Integer.parseInt(s.substring(i + 1, i + 7), 16));
+                style = base.applyTo(color(Integer.parseInt(s.substring(i + 1, i + 7), 16)));
                 i += 6;
             } else if (code == 'x' && i + 12 < s.length()) {
                 // bukkit style §x§r§r§g§g§b§b
                 String hex = s.substring(i + 1, i + 13).replace("§", "");
-                style = color(Integer.parseInt(hex, 16));
+                style = base.applyTo(color(Integer.parseInt(hex, 16)));
                 i += 12;
             } else {
                 ChatFormatting format = ChatFormatting.getByCode(code);
                 if (format != null) {
                     style = "0123456789abcdefr".indexOf(code) >= 0
-                            ? Style.EMPTY.applyFormat(format)
+                            ? (code == 'r' ? base : base.applyFormat(format))
                             : style.applyFormat(format);
                 }
             }

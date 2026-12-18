@@ -159,9 +159,8 @@ public class ItemBuilder {
         return setDisplayName(replacement.replace(player, name));
     }
 
-    // names and lore are not italic unless asked for, like bukkit item meta
     private static Component text(String text) {
-        return Component.empty().withStyle(style -> style.withItalic(false)).append(TextFormat.component(text));
+        return TextFormat.itemComponent(text);
     }
 
     /* ItemFlags settings */
