@@ -1,9 +1,8 @@
 package cz.gennario.gennarioframework.platform.fabric;
 
 import cz.gennario.gennarioframework.platform.*;
-import cz.gennario.gennarioframework.utils.centermessage.CenterMessage;
+import cz.gennario.gennarioframework.utils.Utils;
 import dev.dejvokep.boostedyaml.block.implementation.Section;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.loader.api.ModContainer;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
@@ -27,45 +26,17 @@ import java.util.logging.Logger;
 // runs everything on the server thread, one instance per running server
 public class FabricPlatform implements Platform {
 
-    private static class ScheduledTask implements Task {
-        private final Runnable runnable;
-        private final long period;
-        private long wait;
-        private volatile boolean cancelled;
-
-        ScheduledTask(Runnable runnable, long delay, long period) {
-            this.runnable = runnable;
-            this.wait = delay;
-            this.period = period;
-        }
-
-        @Override
-        public void cancel() {
-            cancelled = true;
-        }
-    }
-
-    // fabric events cannot be unregistered, so one listener serves the current instance
-    private static FabricPlatform current;
-
-    static {
-        ServerTickEvents.END_SERVER_TICK.register(server -> {
-            if (current != null && current.server == server) current.tick();
-        });
-    }
-
     private final MinecraftServer server;
     private final ModContainer mod;
     private final File dataFolder;
     private final Logger logger;
-    private final List<ScheduledTask> tasks = new CopyOnWriteArrayList<>();
+    private final List<Task> tasks = new CopyOnWriteArrayList<>();
 
     public FabricPlatform(MinecraftServer server, ModContainer mod, File dataFolder) {
         this.server = server;
         this.mod = mod;
         this.dataFolder = dataFolder;
         this.logger = Logger.getLogger(mod.getMetadata().getName());
-        current = this;
     }
 
     public MinecraftServer server() {
@@ -73,25 +44,8 @@ public class FabricPlatform implements Platform {
     }
 
     public void shutdown() {
+        tasks.forEach(Task::cancel);
         tasks.clear();
-        if (current == this) current = null;
-    }
-
-    private void tick() {
-        for (ScheduledTask task : new ArrayList<>(tasks)) {
-            if (task.cancelled) {
-                tasks.remove(task);
-                continue;
-            }
-            if (task.wait-- > 0) continue;
-            if (task.period > 0) task.wait = task.period - 1;
-            else tasks.remove(task);
-            try {
-                task.runnable.run();
-            } catch (Exception e) {
-                logger.log(Level.SEVERE, "Scheduled task failed", e);
-            }
-        }
     }
 
     @Override
@@ -175,12 +129,7 @@ public class FabricPlatform implements Platform {
 
     @Override
     public String colorize(Viewer viewer, String text) {
-        if (viewer != null) text = text.replace("%player%", viewer.name());
-        text = TextFormat.colorize(text);
-        if (text.startsWith("<center>")) {
-            text = CenterMessage.getCenteredMessage(text.substring("<center>".length()));
-        }
-        return text;
+        return Utils.colorize(viewer == null ? null : server.getPlayerList().getPlayer(viewer.id()), text);
     }
 
     @Override
@@ -190,22 +139,17 @@ public class FabricPlatform implements Platform {
 
     @Override
     public void run(Runnable runnable) {
-        nextTick(runnable);
+        Scheduler.run(runnable);
     }
 
     @Override
     public void runFor(Viewer viewer, Runnable runnable) {
-        nextTick(runnable);
-    }
-
-    // next tick even on the server thread, like the bukkit scheduler
-    private void nextTick(Runnable runnable) {
-        tasks.add(new ScheduledTask(runnable, 0, 0));
+        Scheduler.run(runnable);
     }
 
     @Override
     public Task repeat(Runnable runnable, long delay, long period) {
-        ScheduledTask task = new ScheduledTask(runnable, delay, period);
+        Task task = Scheduler.repeat(runnable, delay, period);
         tasks.add(task);
         return task;
     }

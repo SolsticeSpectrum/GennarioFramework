@@ -22,11 +22,11 @@ Same package names on both sides. Platform adapters live in `platform/paper` and
 |---|---|
 | mysql | done |
 | platform adapters used by common callers | done |
-| layout: platform/fabric | todo |
-| platform free classes to common (discord, placeholder parsing, table, strings) | todo |
+| layout: platform/fabric | done |
+| platform free classes to common (discord, placeholder parsing, table, strings) | done |
 | commands (GennarioCommand, arguments, dispatcher, Brigadier) | todo |
 | utils/commands (CommandAPI) | todo |
-| replacement, language, config, messages, placeholder | todo |
+| replacement, language, config, messages, placeholder | done |
 | items (ItemBuilder, Items, HeadItem, serializer, config) | todo |
 | entities and packet (Polymer virtual entities) | todo |
 | gui (chest menus) | todo |

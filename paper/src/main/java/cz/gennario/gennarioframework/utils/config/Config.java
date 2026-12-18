@@ -2,8 +2,6 @@ package cz.gennario.gennarioframework.utils.config;
 
 import dev.dejvokep.boostedyaml.YamlDocument;
 import dev.dejvokep.boostedyaml.dvs.versioning.BasicVersioning;
-import dev.dejvokep.boostedyaml.settings.dumper.DumperSettings;
-import dev.dejvokep.boostedyaml.settings.general.GeneralSettings;
 import dev.dejvokep.boostedyaml.settings.loader.LoaderSettings;
 import dev.dejvokep.boostedyaml.settings.updater.UpdaterSettings;
 import lombok.Getter;
@@ -103,51 +101,15 @@ public class Config {
     }
 
     public void load() throws IOException {
-        String path;
-        if (this.name == null) {
-            path = this.path;
-        } else {
-            path = this.path + File.separator + name + ".yml";
-        }
-        if (!update) {
-            yamlDocument = YamlDocument.create(new File(plugin.getDataFolder(), path), resource);
-            return;
-        }
-        yamlDocument = YamlDocument.create(new File(plugin.getDataFolder(), path), resource,
-                GeneralSettings.DEFAULT,
-                loaderSettings.build(),
-                DumperSettings.DEFAULT,
-                updaterSettings.build());
+        yamlDocument = ConfigFiles.load(file(), resource, update, loaderSettings, updaterSettings);
     }
 
     public void loadIfNotExist() throws IOException {
-        String path;
-        if (this.name == null) {
-            path = this.path;
-        } else {
-            path = this.path + File.separator + name + ".yml";
-        }
-        if(new File(plugin.getDataFolder()+"/"+path).exists()) {
-            if (!update) {
-                yamlDocument = YamlDocument.create(new File(plugin.getDataFolder(), path));
-                return;
-            }
-            yamlDocument = YamlDocument.create(new File(plugin.getDataFolder(), path),
-                    GeneralSettings.DEFAULT,
-                    loaderSettings.build(),
-                    DumperSettings.DEFAULT,
-                    updaterSettings.build());
-            return;
-        }
-        if (!update) {
-            yamlDocument = YamlDocument.create(new File(plugin.getDataFolder(), path), resource);
-            return;
-        }
-        yamlDocument = YamlDocument.create(new File(plugin.getDataFolder(), path), resource,
-                GeneralSettings.DEFAULT,
-                loaderSettings.build(),
-                DumperSettings.DEFAULT,
-                updaterSettings.build());
+        yamlDocument = ConfigFiles.loadIfNotExist(file(), resource, update, loaderSettings, updaterSettings);
+    }
+
+    private File file() {
+        return new File(plugin.getDataFolder(), name == null ? path : path + File.separator + name + ".yml");
     }
 
 }

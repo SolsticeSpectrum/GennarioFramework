@@ -1,13 +1,7 @@
 package cz.gennario.gennarioframework.utils;
 
 import cz.gennario.gennarioframework.Main;
-import cz.gennario.gennarioframework.utils.centermessage.CenterMessage;
 import me.clip.placeholderapi.PlaceholderAPI;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.minimessage.MiniMessage;
-import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
-import net.kyori.adventure.text.minimessage.tag.standard.StandardTags;
-import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.Server;
 import org.bukkit.entity.Player;
@@ -63,24 +57,7 @@ public final class Utils {
             }
         }
 
-        s = s.replace("&", "§");
-        try {
-            if(!s.isEmpty()) {
-                switch (Main.getInstance().getColorFormat()) {
-                    case GENNARIO_FORMAT -> s = ColorAPI.formatHexColor(s);
-                    case LEGACY -> s = s.replace("&", "§");
-                    case MINIMESSAGE -> {
-                        MiniMessage mm = MiniMessage.miniMessage();
-                        Component component = mm.deserialize(s);
-                        s = LegacyComponentSerializer.legacySection().serialize(component);
-                    }
-                }
-            }
-        }catch (Exception ignored){}
-
-        if (s.startsWith("<center>")) {
-            s = CenterMessage.getCenteredMessage(s.replaceFirst("<center>", ""));
-        }
+            s = TextFormats.apply(s, Main.getInstance().getColorFormat());
 
         return s;
     }
@@ -100,22 +77,7 @@ public final class Utils {
                     s = PlaceholderAPI.setPlaceholders(null, string);
                 }
             }
-            s = s.replace("&", "§");
-            try {
-                switch (Main.getInstance().getColorFormat()) {
-                    case GENNARIO_FORMAT -> s = ColorAPI.formatHexColor(s);
-                    case LEGACY -> s = s.replace("&", "§");
-                    case MINIMESSAGE -> {
-                        MiniMessage mm = MiniMessage.miniMessage();
-                        Component component = mm.deserialize(s);
-                        s = LegacyComponentSerializer.legacySection().serialize(component);
-                    }
-                }
-            }catch (Exception ignored){}
-
-            if (s.startsWith("<center>")) {
-                s = CenterMessage.getCenteredMessage(s.replaceFirst("<center>", ""));
-            }
+            s = TextFormats.apply(s, Main.getInstance().getColorFormat());
             list.add(s);
         }
 
@@ -137,22 +99,7 @@ public final class Utils {
                     s = PlaceholderAPI.setPlaceholders(null, string);
                 }
             }
-            s = s.replace("&", "§");
-            try {
-                switch (Main.getInstance().getColorFormat()) {
-                    case GENNARIO_FORMAT -> s = ColorAPI.formatHexColor(s);
-                    case LEGACY -> s = s.replace("&", "§");
-                    case MINIMESSAGE -> {
-                        MiniMessage mm = MiniMessage.miniMessage();
-                        Component component = mm.deserialize(s);
-                        s = LegacyComponentSerializer.legacySection().serialize(component);
-                    }
-                }
-            }catch (Exception ignored){}
-
-            if (s.startsWith("<center>")) {
-                s = CenterMessage.getCenteredMessage(s.replaceFirst("<center>", ""));
-            }
+            s = TextFormats.apply(s, Main.getInstance().getColorFormat());
             list.add(s);
         }
 
