@@ -1,0 +1,5 @@
+name: FrameworkProbe
+version: 1
+main: PaperProbe
+api-version: '26.3'
+depend: [GennarioFramework]

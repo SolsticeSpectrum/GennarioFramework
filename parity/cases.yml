@@ -1,0 +1,42 @@
+colors:
+  - "plain"
+  - ""
+  - "&aGreen &lbold &rreset"
+  - "§cSection §ncodes"
+  - "&#ff8800hex after ampersand"
+  - "{#1ca4ed}curly hex &8| &ftext"
+  - "<#123456>angle hex</#123456> tail"
+  - "<red>mini <bold>bold</bold></red> end"
+  - "<gradient:#ff0000:#0000ff>gradient text</gradient>"
+  - "<rainbow>rainbow</rainbow>"
+  - "&l<red>legacy then mini"
+  - "<unclosed <tag"
+  - "multi\nline &eyellow"
+  - "žluťoučký &6kůň ❌ ℹ"
+  - "&x&f&f&0&0&0&0bungee hex"
+  - "100% %unknown_placeholder% done"
+  - "{#zzzzzz}bad hex"
+  - "&zunknown code"
+locations:
+  - "world(1,2,3)"
+  - "world(1.5,-2.25,3.75,90,45)"
+  - "world_nether(-10.999,64,0.001,-180,0)"
+items:
+  simple: {material: STONE}
+  lower: {material: diamond_sword, amount: "5"}
+  full:
+    material: DIAMOND_SWORD
+    name: "&bSword {#ff0000}of hex"
+    lore: ["&7first", "<gradient:#ff0000:#00ff00>second</gradient>", ""]
+    custom-model-data: 7
+    unbreakable: true
+    itemflags: [HIDE_ATTRIBUTES, HIDE_ENCHANTS, HIDE_UNBREAKABLE]
+    enchants: ["sharpness:5", "unbreaking:3", "broken"]
+  durability: {material: IRON_PICKAXE, durability: 3}
+  leather: {material: LEATHER_CHESTPLATE, leather-color: "12;200;255"}
+  bad-leather: {material: LEATHER_BOOTS, leather-color: "12;200"}
+  replaced: {material: "%mat%", amount: "%count%", name: "%mat% x%count%"}
+  head: {material: PLAYER_HEAD, head: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTIzIn19fQ=="}
+  url: {material: "<url>123abc"}
+  nickname: {material: "<nickname>Notch"}
+  base64: {material: "<base64>eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDU2In19fQ=="}
