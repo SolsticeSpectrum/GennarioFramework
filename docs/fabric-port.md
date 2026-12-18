@@ -40,7 +40,7 @@ Same package names on both sides. Platform adapters live in `platform/paper` and
 
 ## Not portable
 
-Hooks into Paper only plugins (ItemsAdder, Oraxen, Nexo, ProtocolLib and PacketEvents backends) have no Fabric counterpart.
+ItemsAdder, Oraxen and Nexo item ids resolve to items that Polymer or other mods register (`namespace:id` or a bare id). There is no packet library to pick: packets are vanilla and clicks come through a mixin, the backend methods on `PacketUtils` report what Paper reports.
 
 ## Differences that cannot be avoided
 

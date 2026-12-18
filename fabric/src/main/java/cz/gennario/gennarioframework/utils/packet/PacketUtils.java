@@ -1,5 +1,7 @@
 package cz.gennario.gennarioframework.utils.packet;
 
+import cz.gennario.gennarioframework.utils.packet.backend.PacketBackendMode;
+import net.minecraft.SharedConstants;
 import cz.gennario.gennarioframework.platform.Pos;
 import cz.gennario.gennarioframework.platform.fabric.ModPlugin;
 import cz.gennario.gennarioframework.utils.packet.click.PacketClickResponse;
@@ -28,6 +30,28 @@ import java.util.concurrent.ThreadLocalRandom;
 
 // client side only entities with vanilla packets, what PacketEvents does on paper
 public final class PacketUtils {
+
+    // there is no packet library to pick on fabric, packets are vanilla and clicks come through a mixin.
+    // kept so callers see the same api and values as on paper
+    public static int MINECRAFT_VERSION = -1;
+
+    public static void init() {
+        MINECRAFT_VERSION = Integer.parseInt(SharedConstants.getCurrentVersion().name().split("[.-]")[1]);
+    }
+
+    public static void shutdown() {
+    }
+
+    public static void configureBackend(PacketBackendMode requestedMode, boolean fallbackEnabled, PacketBackendMode autoPriority) {
+    }
+
+    public static PacketBackendMode getActiveBackendMode() {
+        return PacketBackendMode.PACKETEVENTS;
+    }
+
+    public static boolean isBackendFallbackEnabled() {
+        return false;
+    }
 
     public static final Map<Integer, PacketClickResponse> entityClickMap = new HashMap<>();
 

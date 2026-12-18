@@ -1,5 +1,6 @@
 package cz.gennario.gennarioframework.utils.items;
 
+import cz.gennario.gennarioframework.utils.CustomItems;
 import cz.gennario.gennarioframework.platform.fabric.FabricItem;
 import cz.gennario.gennarioframework.utils.Utils;
 import cz.gennario.gennarioframework.utils.replacement.ReplacementPackage;
@@ -46,9 +47,14 @@ public class Items {
             item = new ItemBuilder(net.minecraft.world.item.Items.PLAYER_HEAD);
             updateItemMeta(section, item, player, replacements);
             item.setSkull(value);
-        } else if (materialString.startsWith("<")) {
-            // itemsadder, oraxen and nexo are paper plugins
-            throw new IllegalArgumentException("Custom item plugins are not available on Fabric: " + materialString);
+        } else if (materialString.matches("<(itemsadder|oraxen|nexo)>.*")) {
+            String value = replacements.replace(player, materialString.substring(materialString.indexOf('>') + 1));
+            ItemStack custom = CustomItems.find(value);
+            if (custom == null) {
+                throw new IllegalArgumentException("No mod registers a custom item with id " + value);
+            }
+            item = new ItemBuilder(custom);
+            updateItemMeta(section, item, player, replacements);
         } else {
             item = new ItemBuilder(FabricItem.type(replacements.replace(player, materialString)), amount);
             updateItemMeta(section, item, player, replacements);

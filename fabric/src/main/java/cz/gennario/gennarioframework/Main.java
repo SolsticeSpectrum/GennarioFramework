@@ -1,5 +1,7 @@
 package cz.gennario.gennarioframework;
 
+import cz.gennario.gennarioframework.utilcommands.DMFormatCommand;
+import cz.gennario.gennarioframework.utils.packet.PacketUtils;
 import cz.gennario.gennarioframework.utilcommands.LocationCommand;
 import cz.gennario.gennarioframework.mysql.SQLAutoSaveTask;
 import cz.gennario.gennarioframework.platform.fabric.ModPlugin;
@@ -9,6 +11,7 @@ import cz.gennario.gennarioframework.utils.PluginUpdater;
 import cz.gennario.gennarioframework.utils.config.Config;
 import cz.gennario.gennarioframework.utils.cooldown.CooldownUtil;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 
 import java.io.IOException;
 
@@ -43,7 +46,10 @@ public final class Main extends ModPlugin implements ModInitializer {
         }
         colorFormat = ColorFormat.valueOf(configFile.getYamlDocument().getString("color-format"));
         pluginUpdater.sendLoadMessage();
+        PacketUtils.init();
         new LocationCommand(this);
+        // the command api registers into the running server's dispatcher
+        ServerLifecycleEvents.SERVER_STARTED.register(server -> new DMFormatCommand(this));
     }
 
     public static Main getInstance() {
