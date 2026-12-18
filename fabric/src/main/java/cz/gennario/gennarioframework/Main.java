@@ -1,5 +1,6 @@
 package cz.gennario.gennarioframework;
 
+import cz.gennario.gennarioframework.utilcommands.LocationCommand;
 import cz.gennario.gennarioframework.mysql.SQLAutoSaveTask;
 import cz.gennario.gennarioframework.platform.fabric.ModPlugin;
 import cz.gennario.gennarioframework.platform.fabric.Scheduler;
@@ -39,6 +40,7 @@ public final class Main extends ModPlugin implements ModInitializer {
         }
         colorFormat = ColorFormat.valueOf(configFile.getYamlDocument().getString("color-format"));
         pluginUpdater.sendLoadMessage();
+        new LocationCommand(this);
     }
 
     public static Main getInstance() {
