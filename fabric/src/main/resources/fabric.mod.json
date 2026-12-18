@@ -18,6 +18,11 @@
     "polymer-virtual-entity": "*",
     "placeholder-api": "*"
   },
+  "custom": {
+    "modmenu": {
+      "badges": ["library"]
+    }
+  },
   "entrypoints": {
     "main": [
       "cz.gennario.gennarioframework.Main"
