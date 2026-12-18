@@ -11,3 +11,4 @@ Copied into the Fabric side so both behave the same. Candidates for a fix in bot
 - `ActionUtils.runAction` builds a test replacement package (`%ahoj%`, `%player_ip%`) on every call and throws the result away. Left out on Fabric, it has no effect.
 - `ShootParticle` with fewer curve points than `pointDistance` never cancels its task and throws `IndexOutOfBoundsException` every tick.
 - `MathUtils.fallingPathWithDirection` is an instance method on a `@UtilityClass`, so it cannot be called. Static on Fabric.
+- `Cuboid.containsOnly` calls `Material.getId()`, which throws for modern materials, so `contract()` cannot work. On Fabric id 0 means air and it works.
