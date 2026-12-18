@@ -37,7 +37,7 @@ public class FabricInteraction implements InteractionEntity {
 
         Vec3 at = Worlds.vec(pos);
         visibility = platform.repeat(() -> {
-            // worlds may not be loaded yet when the wheel is built
+            // worlds may not be loaded yet when this is built
             ServerLevel level = Worlds.level(platform.server(), pos.world());
             if (level == null) return;
             if (holder.getAttachment() == null) {
