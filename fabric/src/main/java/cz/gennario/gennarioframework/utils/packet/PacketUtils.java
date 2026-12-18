@@ -68,42 +68,54 @@ public final class PacketUtils {
 
     public static void sendSpawnPacket(ServerPlayer player, EntityType<?> entityType, Pos location, int entityId,
                                        Vec3 velocity, float yaw, float pitch) {
-        send(player, new ClientboundAddEntityPacket(entityId, UUID.randomUUID(),
-                location.x(), location.y(), location.z(), pitch, yaw, entityType, 0,
-                velocity != null ? velocity : Vec3.ZERO, yaw));
+        guarded("spawn", () -> {
+            send(player, new ClientboundAddEntityPacket(entityId, UUID.randomUUID(),
+                    location.x(), location.y(), location.z(), pitch, yaw, entityType, 0,
+                    velocity != null ? velocity : Vec3.ZERO, yaw));
+        });
     }
 
     public static void sendMetadataPacket(ServerPlayer player, int entityId, List<SynchedEntityData.DataValue<?>> metadata) {
         if (metadata == null || metadata.isEmpty()) return;
-        send(player, new ClientboundSetEntityDataPacket(entityId, metadata));
+        guarded("metadata", () -> {
+            send(player, new ClientboundSetEntityDataPacket(entityId, metadata));
+        });
     }
 
     public static void sendEquipmentPacket(ServerPlayer player, int entityId, List<PacketEquipmentEntry> entries) {
         if (entries == null || entries.isEmpty()) return;
-        List<Pair<EquipmentSlot, ItemStack>> equipment = new ArrayList<>();
-        for (PacketEquipmentEntry entry : entries) {
-            equipment.add(Pair.of(toSlot(entry.slot()), entry.itemStack()));
-        }
-        send(player, new ClientboundSetEquipmentPacket(entityId, equipment));
+        guarded("equipment", () -> {
+            List<Pair<EquipmentSlot, ItemStack>> equipment = new ArrayList<>();
+            for (PacketEquipmentEntry entry : entries) {
+                equipment.add(Pair.of(toSlot(entry.slot()), entry.itemStack()));
+            }
+            send(player, new ClientboundSetEquipmentPacket(entityId, equipment));
+        });
     }
 
     public static void sendDestroyPacket(ServerPlayer player, int entityId) {
-        send(player, new ClientboundRemoveEntitiesPacket(entityId));
+        guarded("destroy", () -> {
+            send(player, new ClientboundRemoveEntitiesPacket(entityId));
+        });
     }
 
     public static void sendTeleportPacket(ServerPlayer player, int entityId, Pos location) {
-        PositionMoveRotation to = new PositionMoveRotation(new Vec3(location.x(), location.y(), location.z()),
-                Vec3.ZERO, location.yaw(), location.pitch());
-        send(player, new ClientboundTeleportEntityPacket(entityId, to, Set.of(), false));
+        guarded("teleport", () -> {
+            PositionMoveRotation to = new PositionMoveRotation(new Vec3(location.x(), location.y(), location.z()),
+                    Vec3.ZERO, location.yaw(), location.pitch());
+            send(player, new ClientboundTeleportEntityPacket(entityId, to, Set.of(), false));
+        });
     }
 
     public static void sendHeadRotationPacket(ServerPlayer player, int entityId, float yaw) {
-        // the constructor wants a real entity
-        FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
-        buf.writeVarInt(entityId);
-        buf.writeByte(Mth.packDegrees(yaw));
-        send(player, ClientboundRotateHeadPacket.STREAM_CODEC.decode(buf));
-        buf.release();
+        guarded("head rotation", () -> {
+            // the constructor wants a real entity
+            FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
+            buf.writeVarInt(entityId);
+            buf.writeByte(Mth.packDegrees(yaw));
+            send(player, ClientboundRotateHeadPacket.STREAM_CODEC.decode(buf));
+            buf.release();
+        });
     }
 
     public static void sendBodyRotationPacket(ServerPlayer player, int entityId, Pos location) {
@@ -111,12 +123,16 @@ public final class PacketUtils {
     }
 
     public static void sendRotationPacket(ServerPlayer player, int entityId, float yaw, float pitch) {
-        send(player, new ClientboundMoveEntityPacket.Rot(entityId, Mth.packDegrees(yaw), Mth.packDegrees(pitch), false));
+        guarded("rotation", () -> {
+            send(player, new ClientboundMoveEntityPacket.Rot(entityId, Mth.packDegrees(yaw), Mth.packDegrees(pitch), false));
+        });
     }
 
     public static void sendVelocityPacket(ServerPlayer player, int entityId, Vec3 velocity) {
         if (velocity == null) return;
-        send(player, new ClientboundSetEntityMotionPacket(entityId, velocity));
+        guarded("velocity", () -> {
+            send(player, new ClientboundSetEntityMotionPacket(entityId, velocity));
+        });
     }
 
     // random in a high positive range so it never meets a real entity
@@ -152,6 +168,14 @@ public final class PacketUtils {
 
     public static int getBlockStateId(BlockState state) {
         return Block.getId(state);
+    }
+
+    private static void guarded(String what, Runnable send) {
+        try {
+            send.run();
+        } catch (Exception e) {
+            cz.gennario.gennarioframework.Main.getInstance().getLogger().warning("[PacketUtils] Failed to send " + what + " packet: " + e.getMessage());
+        }
     }
 
     private static void send(ServerPlayer player, Packet<?> packet) {

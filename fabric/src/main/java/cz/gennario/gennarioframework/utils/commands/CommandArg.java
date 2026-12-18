@@ -67,8 +67,9 @@ public class CommandArg {
     }
 
     public boolean isOfflinePlayer() {
-        // like bukkit, any name is an offline player
-        return true;
+        // online, or has played here before
+        return getAsPlayer() != null
+                || ModPlugin.getServer().getPlayerList().loadPlayerData(getAsOfflinePlayer()).isPresent();
     }
 
     public boolean isEntity() {
