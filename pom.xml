@@ -25,22 +25,6 @@
                 <artifactId>build-helper-maven-plugin</artifactId>
                 <version>3.6.0</version>
                 <executions>
-                    <!-- the unshaded jar, for plugins that share code with the fabric side -->
-                    <execution>
-                        <id>attach-plain</id>
-                        <phase>verify</phase>
-                        <goals>
-                            <goal>attach-artifact</goal>
-                        </goals>
-                        <configuration>
-                            <artifacts>
-                                <artifact>
-                                    <file>${project.build.directory}/original-${project.build.finalName}.jar</file>
-                                    <classifier>plain</classifier>
-                                </artifact>
-                            </artifacts>
-                        </configuration>
-                    </execution>
                     <execution>
                         <phase>generate-sources</phase>
                         <goals>

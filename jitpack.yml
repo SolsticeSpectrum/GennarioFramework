@@ -1,5 +1,6 @@
-# paper jar from the root maven build, fabric mod from fabric/
+# maven builds the paper jar, then the gradle build in fabric/ publishes both
 jdk: openjdk21
 install:
-  - mvn -B -q install -DskipTests
+  - export REF="$VERSION"
+  - mvn -B -q package -DskipTests
   - sdk install java 25-open < /dev/null && sdk use java 25-open && cd fabric && ./gradlew --no-daemon -q publishToMavenLocal

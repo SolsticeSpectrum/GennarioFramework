@@ -52,12 +52,20 @@ processResources {
 publishing {
     publications {
         mod(MavenPublication) {
-            // jitpack names the group after the repository it builds
+            from components.java
+        }
+        // the paper jar from the maven build one level up, plain is the unshaded one
+        paper(MavenPublication) {
+            artifactId = 'gennarioframework-paper'
+            artifact("../target/GennarioFramework-${version}.jar")
+            artifact("../target/original-GennarioFramework-${version}.jar") { classifier = 'plain' }
+        }
+        // jitpack names the group after the repository it builds
+        configureEach {
             if (System.getenv('JITPACK')) {
                 groupId = "${System.getenv('GROUP')}.${System.getenv('ARTIFACT')}"
-                version = System.getenv('VERSION')
+                version = System.getenv('REF')
             }
-            from components.java
         }
     }
 }
