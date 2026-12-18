@@ -9,3 +9,5 @@ Copied into the Fabric side so both behave the same. Candidates for a fix in bot
 - `Items.updateItemMeta` makes an item unbreakable when the section has `durability`, the value is never applied.
 - `Items.setItem` checks `replacements != null` for the amount and then uses it unchecked for the material.
 - `ActionUtils.runAction` builds a test replacement package (`%ahoj%`, `%player_ip%`) on every call and throws the result away. Left out on Fabric, it has no effect.
+- `ShootParticle` with fewer curve points than `pointDistance` never cancels its task and throws `IndexOutOfBoundsException` every tick.
+- `MathUtils.fallingPathWithDirection` is an instance method on a `@UtilityClass`, so it cannot be called. Static on Fabric.
