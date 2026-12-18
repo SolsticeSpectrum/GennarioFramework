@@ -17,7 +17,27 @@
     </properties>
 
     <build>
+        <!-- common/ is platform independent and also compiled by fabric/ -->
+        <sourceDirectory>paper/src/main/java</sourceDirectory>
         <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <version>3.6.0</version>
+                <executions>
+                    <execution>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>add-source</goal>
+                        </goals>
+                        <configuration>
+                            <sources>
+                                <source>common/src/main/java</source>
+                            </sources>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
@@ -62,7 +82,7 @@
         </plugins>
         <resources>
             <resource>
-                <directory>src/main/resources</directory>
+                <directory>paper/src/main/resources</directory>
                 <filtering>true</filtering>
             </resource>
         </resources>
@@ -222,14 +242,27 @@
             <artifactId>oraxen</artifactId>
             <version>-3808090584-1</version>
             <scope>provided</scope>
+            <!-- only their API is needed, the transitive tree has artifacts that no longer resolve -->
+            <exclusions>
+                <exclusion>
+                    <groupId>*</groupId>
+                    <artifactId>*</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
 
         <dependency>
             <groupId>com.nexomc</groupId>
             <artifactId>nexo</artifactId>
-            <version>1.16.1</version> <!-- Nahraď požadovanou verzí -->
-            <scope>system</scope>
-            <systemPath>/Users/lukasprchal/IdeaProjects/GennarioFramework/lib/nexo-1.16.1.jar</systemPath>
+            <version>1.16.1</version>
+            <scope>provided</scope>
+            <!-- only their API is needed, the transitive tree has artifacts that no longer resolve -->
+            <exclusions>
+                <exclusion>
+                    <groupId>*</groupId>
+                    <artifactId>*</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
 
 

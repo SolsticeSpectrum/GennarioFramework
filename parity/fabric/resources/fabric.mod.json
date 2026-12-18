@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "gennarioprobe",
+  "version": "1",
+  "entrypoints": {"main": ["FabricProbe"]},
+  "depends": {"gennarioframework": "*"}
+}

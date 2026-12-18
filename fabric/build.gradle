@@ -1,0 +1,100 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+    id 'maven-publish'
+}
+
+version = '1.4.0-dev1'
+group = 'cz.gennario'
+base { archivesName = 'gennarioframework-fabric' }
+
+repositories {
+    maven { url = 'https://maven.nucleoid.xyz' }
+    maven { url = 'https://maven.fabricmc.net' }
+    maven { url = 'https://maven.enginehub.org/repo/' }
+    mavenCentral()
+}
+
+// platform independent code shared with the paper jar
+sourceSets.main.java.srcDir '../common/src/main/java'
+
+// not mods and with dependencies of their own, so the whole tree is nested
+configurations { bundled }
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    implementation "eu.pb4:polymer-virtual-entity:${project.polymer_version}"
+
+    implementation include('dev.dejvokep:boosted-yaml:1.3.2')
+    implementation "eu.pb4:placeholder-api:${project.placeholder_api_version}"
+    include "eu.pb4:placeholder-api:${project.placeholder_api_version}"
+
+    // the same text libraries paper ships, for identical colour formatting
+    ['adventure-api', 'adventure-key', 'adventure-text-minimessage', 'adventure-text-serializer-legacy'].each {
+        implementation include("net.kyori:$it:5.2.0") { transitive = false }
+    }
+    compileOnly 'org.jetbrains:annotations:26.1.0'
+    compileOnly 'org.jspecify:jspecify:1.0.0'
+    include 'org.xerial:sqlite-jdbc:3.50.3.0'
+    runtimeOnly 'org.xerial:sqlite-jdbc:3.50.3.0'
+    implementation include('org.json:json:20240303')
+    include 'com.mysql:mysql-connector-j:9.4.0'
+    runtimeOnly 'com.mysql:mysql-connector-j:9.4.0'
+
+    // runtime worlds for the world manager, worldedit is optional like fawe on paper
+    implementation include("xyz.nucleoid:fantasy:${project.fantasy_version}")
+    compileOnly "com.sk89q.worldedit:worldedit-fabric-mc26.3:${project.worldedit_version}"
+    bundled('org.simplejavamail:simple-java-mail:8.11.2') { exclude group: 'org.slf4j' }
+
+    compileOnly 'org.projectlombok:lombok:1.18.42'
+    annotationProcessor 'org.projectlombok:lombok:1.18.42'
+}
+
+configurations.implementation.extendsFrom(configurations.bundled)
+configurations.bundled.resolvedConfiguration.resolvedArtifacts.each {
+    dependencies.include(it.moduleVersion.id.toString())
+}
+
+tasks.withType(JavaCompile).configureEach { it.options.release = 25; it.options.encoding = 'UTF-8' }
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+
+publishing {
+    publications {
+        mod(MavenPublication) {
+            from components.java
+        }
+        // the paper jar from the maven build one level up, plain is the unshaded one
+        paper(MavenPublication) {
+            artifactId = 'gennarioframework-paper'
+            artifact("../target/GennarioFramework-${version}.jar")
+            artifact("../target/original-GennarioFramework-${version}.jar") { classifier = 'plain' }
+        }
+        // jitpack names the group after the repository it builds
+        configureEach {
+            if (System.getenv('JITPACK')) {
+                groupId = "${System.getenv('GROUP')}.${System.getenv('ARTIFACT')}"
+                version = System.getenv('REF')
+            }
+        }
+    }
+}
+
+// parity probe, see parity/run.py
+sourceSets {
+    probe {
+        java.srcDirs = ['../parity/shared', '../parity/fabric/java']
+        resources.srcDirs = ['../parity/fabric/resources']
+        compileClasspath += main.output + main.compileClasspath
+    }
+}
+
+tasks.register('probeJar', Jar) {
+    from sourceSets.probe.output
+    archiveFileName = 'probe.jar'
+    destinationDirectory = layout.buildDirectory.dir('probe')
+}
