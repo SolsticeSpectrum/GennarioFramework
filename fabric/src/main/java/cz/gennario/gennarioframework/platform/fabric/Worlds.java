@@ -1,5 +1,6 @@
 package cz.gennario.gennarioframework.platform.fabric;
 
+import java.util.Locale;
 import cz.gennario.gennarioframework.platform.Pos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -22,7 +23,8 @@ public final class Worlds {
             case "world_nether" -> Level.NETHER;
             case "world_the_end" -> Level.END;
             default -> {
-                Identifier id = Identifier.tryParse(name);
+                // bukkit world names are case insensitive, identifiers only take lower case
+                Identifier id = Identifier.tryParse(name.toLowerCase(Locale.ROOT));
                 yield id == null ? null : ResourceKey.create(Registries.DIMENSION, id);
             }
         };

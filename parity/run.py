@@ -5,6 +5,7 @@ usage: parity/run.py <paper server dir> <fabric server dir>
 Both are prepared servers with the eula accepted: paper.jar in one, fabric-server-launch.jar with fabric-api and
 polymer in mods/ in the other. JAVA21, JAVA25 point at the jdks, BOT_CP runs the client (class Bot: host port name log),
 JACOCO is the agent jar for coverage (optional). ONLY=paper|fabric reruns one side.
+FEATURES=1 ONLY=fabric runs the behaviour checks, worldedit must be in mods/.
 """
 import os
 import queue
@@ -41,7 +42,8 @@ def build():
 def run(side, server, jar):
     log = open(OUT / f"{side}.log", "w", buffering=1)
     agent = os.environ.get("JACOCO")
-    cmd = [f"{JAVA25}/bin/java", "-Xmx2G", f"-Dsweep.from={os.environ.get('SWEEP_FROM', '')}", f"-Dprobe.cases={ROOT}/parity/cases.yml", f"-Dprobe.out={OUT}/{side}.tsv"]
+    cmd = [f"{JAVA25}/bin/java", "-Xmx2G", f"-Dsweep.from={os.environ.get('SWEEP_FROM', '')}",
+           f"-Dprobe.features={str('FEATURES' in os.environ).lower()}", f"-Dprobe.cases={ROOT}/parity/cases.yml", f"-Dprobe.out={OUT}/{side}.tsv"]
     if agent:
         cmd.append(f"-javaagent:{agent}=destfile={OUT}/{side}.exec,includes=cz.gennario.*,classdumpdir={OUT}/{side}-classes")
     port = next(line.split("=")[1] for line in (server / "server.properties").read_text().split() if line.startswith("server-port="))
@@ -60,16 +62,18 @@ def run(side, server, jar):
         end = time.monotonic() + 180
         while "Done (" not in lines.get(timeout=max(0.1, end - time.monotonic())):
             pass
-        def join():
-            return subprocess.Popen([f"{JAVA25}/bin/java", "-cp", BOT_CP, "Bot", "127.0.0.1", port, "A",
-                                     str(OUT / f"{side}.packets.{len(bots)}")],
-                                    stdin=subprocess.PIPE, stdout=open(OUT / f"{side}.bot", "a"))
+        def join(name="A"):
+            return subprocess.Popen([f"{JAVA25}/bin/java", "-cp", BOT_CP, "Bot", "127.0.0.1", port, name,
+                                     str(OUT / f"{side}.packets.{name}{len(bots)}")],
+                                    stdin=subprocess.PIPE, stdout=open(OUT / f"{side}.bot.{name}", "a"))
 
         bots.append(join())
         while "joined the game" not in lines.get(timeout=60):
             pass
         process.stdin.write("op A\n")
         process.stdin.flush()
+        if "FEATURES" in os.environ:
+            bots.append(join("B"))
         # calls with nonsense arguments can get the player dropped, the sweep needs one to go on
         end = time.monotonic() + 900
         while process.poll() is None and time.monotonic() < end:
@@ -102,6 +106,10 @@ if __name__ == "__main__":
         for jar in (ROOT / "fabric/build/libs/gennarioframework-fabric-1.4.0-dev1.jar", ROOT / "fabric/build/probe/probe.jar"):
             shutil.copy(jar, fabric / "mods")
         run("fabric", fabric, "fabric-server-launch.jar")
+    if "FEATURES" in os.environ:
+        checks = (OUT / "fabric.tsv.features").read_text().splitlines()
+        print(*checks, sep="\n")
+        sys.exit(any(c.startswith("FAIL") for c in checks))
     failed = False
     for name in ("tsv", "tsv.api"):
         results = [OUT / f"{side}.{name}" for side in ("paper", "fabric")]

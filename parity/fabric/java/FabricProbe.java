@@ -45,6 +45,7 @@ public final class FabricProbe implements ModInitializer {
     private int ticks;
 
     private Sweep sweep;
+    private Features features;
 
     @Override
     public void onInitialize() {
@@ -53,6 +54,16 @@ public final class FabricProbe implements ModInitializer {
             server = running;
             try {
                 if (running.getPlayerList().getPlayerByName("A") == null || ++ticks < 40) return;
+                // FEATURES runs the behaviour checks in place of the sweep, they want a second player
+                if (Boolean.getBoolean("probe.features")) {
+                    if (running.getPlayerList().getPlayerByName("B") == null) return;
+                    if (features == null) features = new Features(running);
+                    if (ticks > 0 && !features.step()) {
+                        ticks = Integer.MIN_VALUE;
+                        running.halt(false);
+                    }
+                    return;
+                }
                 if (sweep == null) {
                     probe();
                     sweep = new Sweep(adapter(), FabricLoader.getInstance().getModContainer("gennarioframework")

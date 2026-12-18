@@ -22,6 +22,7 @@ import xyz.nucleoid.fantasy.RuntimeLevelHandle;
 
 import java.io.File;
 import java.io.FileInputStream;
+import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
@@ -63,7 +64,7 @@ public class WorldManagerImpl implements WorldManager {
                         .setMirrorOverworldDifficulty(true)
                         .setMirrorOverworldClocks(true);
                 RuntimeLevelHandle handle = Fantasy.get(server)
-                        .getOrOpenPersistentLevel(Identifier.withDefaultNamespace(name), level);
+                        .getOrOpenPersistentLevel(Identifier.withDefaultNamespace(name.toLowerCase(Locale.ROOT)), level);
                 loadedWorlds.put(name, handle);
                 ServerLevel world = handle.asLevel();
 

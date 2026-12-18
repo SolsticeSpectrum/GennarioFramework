@@ -21,3 +21,4 @@ Copied into the Fabric side so both behave the same. Candidates for a fix in bot
 - `Main.getCooldown()` is always null, the field is never assigned.
 - On a 26.3 server, custom heads from `head`, `<url>` and `<base64>` items fail to load (`NoSuchMethodError`, `ExceptionInInitializerError`, `NoClassDefFoundError`). Fabric builds them.
 - `Cuboid.containsOnly(int)`, and so every `contract()`, throws `IllegalArgumentException` on modern servers: `Material.getId()` only exists for legacy materials. Fabric treats 0 as air and works.
+- `GennarioGUI`: every refresh (`update`, `autoUpdate`) reopens the inventory, so `onClose` fires each time, and with `preventClose` each one also schedules a reopen. A reopen still pending at `unregister` opens the GUI again, unmanaged.
