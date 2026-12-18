@@ -1,0 +1,8 @@
+# paper jar from the root maven build, fabric mod from fabric/
+jdk: openjdk21
+before_install:
+  - sdk install java 25-open < /dev/null
+  - sdk install java 21-open < /dev/null
+install:
+  - sdk use java 21-open && mvn -B -q install -DskipTests
+  - sdk use java 25-open && cd fabric && ./gradlew --no-daemon -q publishToMavenLocal
