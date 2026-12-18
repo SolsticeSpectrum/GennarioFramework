@@ -45,12 +45,14 @@ public class FabricInteraction implements InteractionEntity {
                 holder.tick();
             }
             for (ServerPlayer player : platform.server().getPlayerList().getPlayers()) {
-                boolean near = player.level() == level && player.position().distanceTo(at) <= viewDistance;
+                // height is ignored, as on paper
+                boolean near = player.level() == level
+                        && Math.hypot(player.getX() - at.x, player.getZ() - at.z) <= viewDistance;
                 boolean watching = holder.getWatchingPlayers().contains(player.connection);
                 if (near && !watching) holder.startWatching(player);
                 else if (!near && watching) holder.stopWatching(player);
             }
-        }, 0, 10);
+        }, 0, 1);
     }
 
     @Override
