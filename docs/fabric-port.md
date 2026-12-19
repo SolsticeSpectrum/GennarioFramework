@@ -36,7 +36,7 @@ Same package names on both sides. Platform adapters live in `platform/paper` and
 | world manager (Fantasy, WorldEdit optional), email, pinger | done |
 | minigame adapter, inventory backup, updater | done |
 | utilcommands, test tools | done |
-| parity harness | todo |
+| parity harness (`parity/`) | done |
 
 ## Not portable
 
@@ -47,3 +47,17 @@ ItemsAdder, Oraxen and Nexo item ids resolve to items that Polymer or other mods
 - `ItemSerializer` strings are not portable: Paper writes Bukkit's serialization, Fabric writes NBT.
 - `ItemFlag` and `DyeColor` are Fabric types with Bukkit's names, enchantments are registry holders.
 - Armor stand poses take `Rotations` in degrees, Bukkit's `EulerAngle` is in radians.
+
+## Status and open items
+
+Checked on 26.3: `parity/` calls every public method on both sides (about 3,000 signatures, the rest differ only in type names, random values, or crashes the Paper side has) and runs 51 behaviour checks on Fabric: GUIs, minigame blocking and hiding, screen setup, item looper, packet clicks, world manager with schematic paste. Expected results come from reading the Paper code, the same checks do not run on Paper.
+
+Fixed while testing: world names with capitals, failed packet sends throwing instead of logging, `isOfflinePlayer` true for any name, hex colours rounded to the 16 colours, item text styling, texture values passed to `setSkull`.
+
+Not covered yet:
+
+- email, server pinger and the `DMFormatCommand` menu in play
+- the Paper-only hooks for ItemsAdder, Oraxen and Nexo are untested against the real plugins
+- `HeadTextures` depends on a third party lookup service, it returned `none` while that service reported a Mojang error
+- Minecraft versions other than 26.3 (Stonecutter for 1.21.11 to 26.3 is planned)
+- WorldEdit is the official mod, FAWE is not used on any version
